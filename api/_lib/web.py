@@ -12,6 +12,7 @@ def send(handler, obj, code=200):
     handler.send_response(code)
     handler.send_header("Content-Type", "application/json")
     handler.send_header("Cache-Control", "no-store")
+    handler.send_header("X-Robots-Tag", "noindex, nofollow")
     handler.send_header("Content-Length", str(len(body)))
     handler.end_headers()
     handler.wfile.write(body)

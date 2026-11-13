@@ -27,7 +27,7 @@ Clients (as of 13 Nov 2026): Gilluxe Aesthetics, Deka+ Washington, PRP Hair Loss
 Loosen Up Bodywork, Lash Envy. The list lives in `api/_lib/config.json`.
 
 **Audience: Zoca staff only.** It shows every client side by side, including lead names. Never share the link
-or password with a client.
+with a client: the site has no password.
 
 ### Where the data comes from
 
@@ -50,8 +50,9 @@ on the page. A full refresh takes about 15 seconds.
 3. **Do not change the numbers logic** (`api/_lib/core.py`, `leads.py`) to "make numbers match". If something
    looks wrong, report it to Nikita with the evidence. The definitions are deliberate (section 7).
 4. **Everything is read-only.** The app never writes to Meta, Metabase, or Raft. Do not add anything that does.
-5. **Don't publish it more widely than Zoca staff.** No public link without the password, no search indexing,
-   no sharing with clients.
+5. **The site is public (no password), by the deployer's decision of 13/11/26.** Anyone with the URL sees client spend, lead names and
+   conversation summaries. Pages send `noindex`; `/api/refresh` runs at most once per 10 min. Do not post the link publicly.
+   Never share it with clients.
 6. When finished, send Nikita the message in section 10.
 
 ---
@@ -63,7 +64,6 @@ zoca-meta-book/
 ├── DEPLOY.md              ← this file
 ├── README.md              ← short summary for the repo page
 ├── vercel.json            ← function time limits + the daily cron (11:30 UTC = 17:00 IST)
-├── middleware.js          ← site-wide password (HTTP Basic Auth) using DASHBOARD_PASSWORD
 ├── requirements.txt       ← empty on purpose: Python standard library only, nothing to install
 ├── dev_server.py          ← local preview (python3 dev_server.py), not used by Vercel
 ├── .gitignore
@@ -72,7 +72,7 @@ zoca-meta-book/
 └── api/                   ← Vercel Python serverless functions
     ├── book.py            ← GET  /api/book?range=…          whole-book view
     ├── client.py          ← GET  /api/client?key=deka&range=… one client, with leads
-    ├── refresh.py         ← POST /api/refresh                "Refresh data" button (behind the password)
+    ├── refresh.py         ← POST /api/refresh                "Refresh data" button (max once per 10 min)
     ├── cron.py            ← GET  /api/cron                   daily refresh, needs CRON_SECRET
     ├── health.py          ← GET  /api/health                 which settings are present (never their values)
     └── _lib/              ← shared code (folders starting with _ are not routes)
@@ -126,7 +126,6 @@ Project → Settings → **Environment Variables**. Add each for **Production** 
 | Name | Value | Notes |
 |---|---|---|
 | `METABASE_API_KEY` | 🔑 from Nikita | Metabase API key. Nikita pastes it herself; never put it in chat |
-| `DASHBOARD_PASSWORD` | 🔑 choose with Nikita | The password staff type to open the site. Any username works |
 | `CRON_SECRET` | generate: `openssl rand -hex 32` | Vercel sends it to `/api/cron`; nothing else can trigger the cron |
 | `META_ACCESS_TOKEN` | 🔑 optional now, see section 6 | Without it, Meta numbers stay on the 13 Nov snapshot |
 | `METABASE_URL` | `https://metabase.zoca.ai` | Optional; that's the default |
@@ -155,12 +154,10 @@ Settings → Domains → add for example `metabook.zoca.ai` (needs a DNS CNAME o
 
 ## 5. Check it works (tick every box)
 
-- [ ] **Password:** open the site in a private/incognito window. A browser password prompt appears.
-      Any username plus `DASHBOARD_PASSWORD` gets in; a wrong password is refused.
-      (If no prompt appears, the middleware is not running. See section 8, "No password prompt".)
+- [ ] **Refresh throttle:** a second `POST /api/refresh` within 10 minutes returns `"throttled": true`.
 - [ ] **Cron is protected:** `curl -s -o /dev/null -w "%{http_code}" https://<domain>/api/cron` returns **401**.
 - [ ] **Settings:** after logging in, open `https://<domain>/api/health`. Expect `METABASE_API_KEY: true`,
-      `CRON_SECRET: true`, `DASHBOARD_PASSWORD: true`, `neon: true`, `"storage": "neon"`.
+      `CRON_SECRET: true`, `neon: true`, `"storage": "neon"`.
       (`META_ACCESS_TOKEN: false` is fine until section 6.)
 - [ ] **Cron is scheduled:** Project → Settings → Cron Jobs lists `/api/cron` at `30 11 * * *`.
 - [ ] **Numbers match the 13 Nov baseline.** Open the site, keep **Since start** selected:
@@ -259,8 +256,6 @@ If a client's Meta leads are off, look up the real action types with a Graph API
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Page says "Setup needed: DASHBOARD_PASSWORD is not set" | Env var missing | Add `DASHBOARD_PASSWORD`, redeploy |
-| No password prompt (site opens directly) | Middleware not running | Check Vercel → Deployment → Functions/Middleware lists `middleware`. If Vercel doesn't run root `middleware.js` for this project, use **Settings → Deployment Protection → Vercel Authentication** (Zoca team members only) or Password Protection, and tell Nikita which one you used |
 | `/api/health` → `"storage": "local files"` | Neon not connected | Redo 4.3 and make sure `DATABASE_URL` exists for Production, then redeploy. **Data won't persist without it** |
 | `errors` has `…:leads: METABASE_API_KEY is not set` | Env var missing | 4.4, redeploy |
 | `…:leads: Metabase HTTP 401/403` | Key wrong or revoked | 🔑 new key from Nikita |
@@ -292,8 +287,7 @@ Logs: Vercel → Project → **Logs** (filter by `/api/cron` or `/api/refresh`).
 - `since`: the first day of Zoca's first campaign. Commit, push, Vercel redeploys, then run the curl from 4.6.
 
 **Change the refresh time:** `vercel.json → crons → schedule` (UTC). 17:00 IST = `30 11 * * *`.
-**Change the password:** update `DASHBOARD_PASSWORD`, redeploy, tell staff.
-**Local preview:** `export METABASE_API_KEY=… && python3 dev_server.py` → http://127.0.0.1:8916 (no password locally).
+**Local preview:** `export METABASE_API_KEY=… && python3 dev_server.py` → http://127.0.0.1:8916.
 
 ---
 
@@ -301,9 +295,9 @@ Logs: Vercel → Project → **Logs** (filter by `/api/cron` or `/api/refresh`).
 
 Send Nikita (nikita.s@zoca.com):
 
-> Zoca Meta Book is live at **https://<domain>** (password set in Vercel; ask me if you need it).
+> Zoca Meta Book is live at **https://<domain>** (public link, no password; do not share outside Zoca).
 > Repo: <zoca-org>/zoca-meta-book (private). Daily refresh at 17:00 IST; first load done at <time>.
-> Checks: password ✅, cron protected ✅, storage = neon ✅, baseline numbers ✅ / ❌ (list any differences).
+> Checks: refresh throttle ✅, cron protected ✅, storage = neon ✅, baseline numbers ✅ / ❌ (list any differences).
 > Meta token: added ✅ / not yet ❌. If added: Meta leads vs Ads Manager per client: <results>.
 > Anything I changed from the package: <none / list>.
 

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zoca Meta Book</title>
@@ -210,7 +211,7 @@ $('#refresh').addEventListener('click', async () => {
     const r = await fetch('/api/refresh', {method: 'POST'});
     const j = await r.json().catch(() => ({}));
     const errs = Object.keys((j.status && j.status.errors) || {}).length;
-    b.textContent = r.ok ? (errs ? 'Refreshed with ' + errs + ' error' + (errs > 1 ? 's' : '') : 'Refreshed') : 'Refresh failed';
+    b.textContent = j.throttled ? 'Refreshed under 10 min ago' : r.ok ? (errs ? 'Refreshed with ' + errs + ' error' + (errs > 1 ? 's' : '') : 'Refreshed') : 'Refresh failed';
   } catch { b.textContent = 'Refresh failed'; }
   setTimeout(() => { b.textContent = 'Refresh data'; b.disabled = false; }, 4000);
   load();

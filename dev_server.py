@@ -1,5 +1,5 @@
 """Local test server that mimics Vercel's routing: python3 dev_server.py -> http://127.0.0.1:8916
-Reads secrets from the environment (export METABASE_API_KEY=...), stores data in ./.data/. No password locally."""
+Reads secrets from the environment (export METABASE_API_KEY=...), stores data in ./.data/."""
 import importlib.util, os, sys
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse
