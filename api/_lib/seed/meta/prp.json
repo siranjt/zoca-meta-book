@@ -1,0 +1,84 @@
+{
+ "source": "Meta Ads MCP",
+ "pulled_at": "2026-11-13T14:09:02Z",
+ "daily": [],
+ "campaigns": [
+  {
+   "id": "120248376799850204",
+   "name": "Zoca_PRP_Hair_Loss_May",
+   "status": "PAUSED",
+   "result_type": "Instant-form leads",
+   "start": "2026-05-11",
+   "stop": null
+  },
+  {
+   "id": "120250201461750204",
+   "name": "Zoca - PRP Hair Loss | Leads | Jun 2026",
+   "status": "PAUSED",
+   "result_type": "Landing page views",
+   "start": "2026-06-04",
+   "stop": null
+  },
+  {
+   "id": "120252955227610204",
+   "name": "PRP Hair Loss | Leads (Lead-opt) | Jul 2026",
+   "status": "PAUSED",
+   "result_type": "Book Now leads",
+   "start": "2026-07-22",
+   "stop": null
+  },
+  {
+   "id": "120253655633580204",
+   "name": "PRP Hair Loss | Leads | Aug 2026",
+   "status": "ENDED",
+   "result_type": "Book Now leads",
+   "start": "2026-08-21",
+   "stop": "2026-09-21"
+  }
+ ],
+ "periods": [
+  {
+   "start": "2026-05-11",
+   "end": "2026-09-21",
+   "preset": "all",
+   "rows": [
+    {
+     "campaign_id": "120248376799850204",
+     "spend": 142.9,
+     "results": 5,
+     "impressions": 5037,
+     "reach": 2380,
+     "link_clicks": 84,
+     "landing_page_views": 2
+    },
+    {
+     "campaign_id": "120250201461750204",
+     "spend": 313.57,
+     "results": 677,
+     "impressions": 31102,
+     "reach": 15065,
+     "link_clicks": 732,
+     "landing_page_views": 677
+    },
+    {
+     "campaign_id": "120252955227610204",
+     "spend": 199.92,
+     "results": null,
+     "impressions": 8587,
+     "reach": 3591,
+     "link_clicks": 201,
+     "landing_page_views": null
+    },
+    {
+     "campaign_id": "120253655633580204",
+     "spend": 299.91,
+     "results": 1,
+     "impressions": 12549,
+     "reach": 4618,
+     "link_clicks": 274,
+     "landing_page_views": null
+    }
+   ]
+  }
+ ]
+}

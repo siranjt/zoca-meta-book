@@ -1,0 +1,133 @@
+{
+ "refresh_hour_ist": 17,
+ "clients": [
+  {
+   "key": "gilluxe",
+   "name": "Gilluxe Aesthetics",
+   "city": "Fresno, CA",
+   "ad_account_id": "2456826301411052",
+   "entities": [
+    "35ac2019-c528-4126-9962-90a9b0dec6e3"
+   ],
+   "since": "2026-10-14",
+   "tags": [
+    "zoca-gilluxe-%"
+   ],
+   "campaign_ids": [
+    "52526701576796",
+    "52526698542596",
+    "52523569333996",
+    "52523527114196"
+   ],
+   "lead_action_types": [
+    "offsite_conversion.fb_pixel_custom",
+    "lead",
+    "onsite_conversion.lead_grouped"
+   ],
+   "result_label": "Website leads"
+  },
+  {
+   "key": "deka",
+   "name": "Deka+ Washington",
+   "city": "Washington, PA",
+   "ad_account_id": "335591650594993",
+   "entities": [
+    "7f687392-bb5d-488b-afbf-dda820708017",
+    "2b21fbb0-7716-4af8-846b-0306a4922dae"
+   ],
+   "since": "2026-09-13",
+   "tags": [
+    "deka-lash-leads%",
+    "deka-tox-leads%"
+   ],
+   "campaign_ids": [
+    "120256038924600309",
+    "120256038711710309"
+   ],
+   "meta_note": "Zoca Lash + Tox campaigns only (the account also holds other studios' campaigns).",
+   "lead_action_types": [
+    "offsite_conversion.custom.1067663492977313",
+    "offsite_conversion.custom.1107646875066396"
+   ],
+   "only_listed_campaigns": true,
+   "result_label": "Offer-page leads"
+  },
+  {
+   "key": "prp",
+   "name": "PRP Hair Loss",
+   "city": "Plainsboro, NJ",
+   "ad_account_id": "737553632681101",
+   "entities": [
+    "7b19c257-b694-4fe6-8d77-d23e08c2e268"
+   ],
+   "since": "2026-05-11",
+   "tags": [
+    "zoca%prp%",
+    "prp%"
+   ],
+   "campaign_ids": [
+    "120252955227610204",
+    "120250201461750204",
+    "120248376799850204",
+    "120253655633580204"
+   ],
+   "lead_action_types": [
+    "offsite_conversion.fb_pixel_custom",
+    "lead",
+    "onsite_conversion.lead_grouped"
+   ],
+   "result_label": "Leads"
+  },
+  {
+   "key": "lotus",
+   "name": "Lotus Medspa",
+   "city": "Hilliard, OH",
+   "ad_account_id": "937331482361555",
+   "entities": [
+    "f5207a84-72f6-4e58-8bfa-033524407228"
+   ],
+   "since": "2026-04-23",
+   "tags": [
+    "zoca%lotus%"
+   ],
+   "campaign_ids": [
+    "120248175438080253",
+    "120244212467950253"
+   ],
+   "lead_action_types": [
+    "lead",
+    "onsite_conversion.lead_grouped"
+   ],
+   "result_label": "Instant-form leads"
+  },
+  {
+   "key": "loosenup",
+   "name": "Loosen Up Bodywork",
+   "city": "Danville, CA",
+   "ad_account_id": "1928250108154118",
+   "entities": [
+    "84d25865-933d-4b6d-82ce-db56697c2138"
+   ],
+   "since": "2026-11-01",
+   "tags": [
+    "zoca%loosen%"
+   ],
+   "campaign_ids": []
+  },
+  {
+   "key": "lashenvy",
+   "name": "Lash Envy",
+   "city": "Mesa, AZ",
+   "ad_account_id": "1063765606022770",
+   "entities": [
+    "1a77e828-be8c-4342-9ff6-e8032584023a"
+   ],
+   "since": "2026-11-01",
+   "tags": [
+    "zoca%lash%envy%",
+    "zoca%lashenvy%"
+   ],
+   "campaign_ids": []
+  }
+ ]
+}

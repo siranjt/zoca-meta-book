@@ -1,0 +1,50 @@
+{
+ "source": "Meta Ads MCP",
+ "pulled_at": "2026-11-13T14:09:02Z",
+ "daily": [],
+ "campaigns": [
+  {
+   "id": "120244212467950253",
+   "name": "Zoca_Lotus_Med_Spa_April",
+   "status": "PAUSED",
+   "result_type": "Instant-form leads",
+   "start": "2026-04-23",
+   "stop": null
+  },
+  {
+   "id": "120248175438080253",
+   "name": "Zoca_Lotus_LaserHR_70off_Jun26",
+   "status": "PAUSED",
+   "result_type": "Instant-form leads",
+   "start": "2026-06-23",
+   "stop": "2026-07-23"
+  }
+ ],
+ "periods": [
+  {
+   "start": "2026-04-23",
+   "end": "2026-07-23",
+   "preset": "all",
+   "rows": [
+    {
+     "campaign_id": "120244212467950253",
+     "spend": 518.25,
+     "results": 11,
+     "impressions": 14797,
+     "reach": 4750,
+     "link_clicks": 241,
+     "landing_page_views": null
+    },
+    {
+     "campaign_id": "120248175438080253",
+     "spend": 299.86,
+     "results": 17,
+     "impressions": 11774,
+     "reach": 5874,
+     "link_clicks": 127,
+     "landing_page_views": null
+    }
+   ]
+  }
+ ]
+}

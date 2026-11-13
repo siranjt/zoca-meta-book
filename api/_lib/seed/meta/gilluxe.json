@@ -1,0 +1,628 @@
+{
+ "source": "Meta Ads MCP",
+ "pulled_at": "2026-11-13T16:05:00Z",
+ "daily": [
+  {
+   "date": "2026-10-14",
+   "campaign_id": "52526698542596",
+   "spend": 7.48,
+   "impressions": 870,
+   "link_clicks": 6,
+   "landing_page_views": 4,
+   "results": 0
+  },
+  {
+   "date": "2026-10-15",
+   "campaign_id": "52526698542596",
+   "spend": 11.16,
+   "impressions": 275,
+   "link_clicks": 5,
+   "landing_page_views": 3,
+   "results": 0
+  },
+  {
+   "date": "2026-10-16",
+   "campaign_id": "52526698542596",
+   "spend": 10.98,
+   "impressions": 398,
+   "link_clicks": 4,
+   "landing_page_views": 3,
+   "results": 1
+  },
+  {
+   "date": "2026-10-17",
+   "campaign_id": "52526698542596",
+   "spend": 8.18,
+   "impressions": 562,
+   "link_clicks": 8,
+   "landing_page_views": 6,
+   "results": 0
+  },
+  {
+   "date": "2026-10-18",
+   "campaign_id": "52526698542596",
+   "spend": 12.8,
+   "impressions": 490,
+   "link_clicks": 4,
+   "landing_page_views": 5,
+   "results": 0
+  },
+  {
+   "date": "2026-10-19",
+   "campaign_id": "52526698542596",
+   "spend": 12.21,
+   "impressions": 374,
+   "link_clicks": 5,
+   "landing_page_views": 5,
+   "results": 1
+  },
+  {
+   "date": "2026-10-20",
+   "campaign_id": "52526698542596",
+   "spend": 8.65,
+   "impressions": 303,
+   "link_clicks": 4,
+   "landing_page_views": 4,
+   "results": 1
+  },
+  {
+   "date": "2026-10-21",
+   "campaign_id": "52526698542596",
+   "spend": 8.89,
+   "impressions": 359,
+   "link_clicks": 1,
+   "landing_page_views": 1,
+   "results": 0
+  },
+  {
+   "date": "2026-10-22",
+   "campaign_id": "52526698542596",
+   "spend": 10.44,
+   "impressions": 417,
+   "link_clicks": 3,
+   "landing_page_views": 1,
+   "results": 0
+  },
+  {
+   "date": "2026-10-23",
+   "campaign_id": "52526698542596",
+   "spend": 9.82,
+   "impressions": 462,
+   "link_clicks": 5,
+   "landing_page_views": 3,
+   "results": 1
+  },
+  {
+   "date": "2026-10-24",
+   "campaign_id": "52526698542596",
+   "spend": 6.82,
+   "impressions": 310,
+   "link_clicks": 1,
+   "landing_page_views": 0,
+   "results": 0
+  },
+  {
+   "date": "2026-10-25",
+   "campaign_id": "52526698542596",
+   "spend": 13.76,
+   "impressions": 489,
+   "link_clicks": 9,
+   "landing_page_views": 4,
+   "results": 0
+  },
+  {
+   "date": "2026-10-26",
+   "campaign_id": "52526698542596",
+   "spend": 10.17,
+   "impressions": 428,
+   "link_clicks": 8,
+   "landing_page_views": 10,
+   "results": 0
+  },
+  {
+   "date": "2026-10-27",
+   "campaign_id": "52526698542596",
+   "spend": 12.42,
+   "impressions": 382,
+   "link_clicks": 7,
+   "landing_page_views": 5,
+   "results": 0
+  },
+  {
+   "date": "2026-10-28",
+   "campaign_id": "52526698542596",
+   "spend": 10.39,
+   "impressions": 354,
+   "link_clicks": 5,
+   "landing_page_views": 3,
+   "results": 0
+  },
+  {
+   "date": "2026-10-29",
+   "campaign_id": "52526698542596",
+   "spend": 10.02,
+   "impressions": 193,
+   "link_clicks": 6,
+   "landing_page_views": 4,
+   "results": 0
+  },
+  {
+   "date": "2026-10-30",
+   "campaign_id": "52526698542596",
+   "spend": 7.32,
+   "impressions": 302,
+   "link_clicks": 3,
+   "landing_page_views": 2,
+   "results": 0
+  },
+  {
+   "date": "2026-10-31",
+   "campaign_id": "52526698542596",
+   "spend": 5.8,
+   "impressions": 235,
+   "link_clicks": 0,
+   "landing_page_views": 0,
+   "results": 0
+  },
+  {
+   "date": "2026-11-01",
+   "campaign_id": "52526698542596",
+   "spend": 13.44,
+   "impressions": 401,
+   "link_clicks": 10,
+   "landing_page_views": 9,
+   "results": 0
+  },
+  {
+   "date": "2026-11-02",
+   "campaign_id": "52526698542596",
+   "spend": 9.91,
+   "impressions": 286,
+   "link_clicks": 6,
+   "landing_page_views": 6,
+   "results": 0
+  },
+  {
+   "date": "2026-11-03",
+   "campaign_id": "52526698542596",
+   "spend": 11.93,
+   "impressions": 306,
+   "link_clicks": 4,
+   "landing_page_views": 4,
+   "results": 1
+  },
+  {
+   "date": "2026-11-04",
+   "campaign_id": "52526698542596",
+   "spend": 11.19,
+   "impressions": 392,
+   "link_clicks": 10,
+   "landing_page_views": 5,
+   "results": 0
+  },
+  {
+   "date": "2026-11-05",
+   "campaign_id": "52526698542596",
+   "spend": 8.32,
+   "impressions": 286,
+   "link_clicks": 6,
+   "landing_page_views": 6,
+   "results": 1
+  },
+  {
+   "date": "2026-11-06",
+   "campaign_id": "52526698542596",
+   "spend": 9.53,
+   "impressions": 306,
+   "link_clicks": 6,
+   "landing_page_views": 6,
+   "results": 1
+  },
+  {
+   "date": "2026-11-07",
+   "campaign_id": "52526698542596",
+   "spend": 5.56,
+   "impressions": 174,
+   "link_clicks": 3,
+   "landing_page_views": 2,
+   "results": 0
+  },
+  {
+   "date": "2026-11-08",
+   "campaign_id": "52526698542596",
+   "spend": 13.18,
+   "impressions": 353,
+   "link_clicks": 10,
+   "landing_page_views": 5,
+   "results": 1
+  },
+  {
+   "date": "2026-11-09",
+   "campaign_id": "52526698542596",
+   "spend": 10.4,
+   "impressions": 322,
+   "link_clicks": 12,
+   "landing_page_views": 7,
+   "results": 1
+  },
+  {
+   "date": "2026-11-10",
+   "campaign_id": "52526698542596",
+   "spend": 11.97,
+   "impressions": 316,
+   "link_clicks": 2,
+   "landing_page_views": 2,
+   "results": 0
+  },
+  {
+   "date": "2026-11-11",
+   "campaign_id": "52526698542596",
+   "spend": 9.14,
+   "impressions": 259,
+   "link_clicks": 3,
+   "landing_page_views": 2,
+   "results": 0
+  },
+  {
+   "date": "2026-11-12",
+   "campaign_id": "52526698542596",
+   "spend": 9.14,
+   "impressions": 238,
+   "link_clicks": 4,
+   "landing_page_views": 3,
+   "results": 0
+  },
+  {
+   "date": "2026-10-14",
+   "campaign_id": "52526701576796",
+   "spend": 9.65,
+   "impressions": 404,
+   "link_clicks": 19,
+   "landing_page_views": 17,
+   "results": 1
+  },
+  {
+   "date": "2026-10-15",
+   "campaign_id": "52526701576796",
+   "spend": 8.52,
+   "impressions": 296,
+   "link_clicks": 5,
+   "landing_page_views": 5,
+   "results": 0
+  },
+  {
+   "date": "2026-10-16",
+   "campaign_id": "52526701576796",
+   "spend": 10.35,
+   "impressions": 353,
+   "link_clicks": 20,
+   "landing_page_views": 22,
+   "results": 0
+  },
+  {
+   "date": "2026-10-17",
+   "campaign_id": "52526701576796",
+   "spend": 8.39,
+   "impressions": 297,
+   "link_clicks": 3,
+   "landing_page_views": 3,
+   "results": 0
+  },
+  {
+   "date": "2026-10-18",
+   "campaign_id": "52526701576796",
+   "spend": 11.94,
+   "impressions": 391,
+   "link_clicks": 4,
+   "landing_page_views": 3,
+   "results": 0
+  },
+  {
+   "date": "2026-10-19",
+   "campaign_id": "52526701576796",
+   "spend": 11.7,
+   "impressions": 381,
+   "link_clicks": 5,
+   "landing_page_views": 3,
+   "results": 0
+  },
+  {
+   "date": "2026-10-20",
+   "campaign_id": "52526701576796",
+   "spend": 8.58,
+   "impressions": 275,
+   "link_clicks": 4,
+   "landing_page_views": 4,
+   "results": 0
+  },
+  {
+   "date": "2026-10-21",
+   "campaign_id": "52526701576796",
+   "spend": 12.64,
+   "impressions": 340,
+   "link_clicks": 10,
+   "landing_page_views": 10,
+   "results": 2
+  },
+  {
+   "date": "2026-10-22",
+   "campaign_id": "52526701576796",
+   "spend": 11.52,
+   "impressions": 331,
+   "link_clicks": 7,
+   "landing_page_views": 4,
+   "results": 1
+  },
+  {
+   "date": "2026-10-23",
+   "campaign_id": "52526701576796",
+   "spend": 9.43,
+   "impressions": 241,
+   "link_clicks": 6,
+   "landing_page_views": 5,
+   "results": 0
+  },
+  {
+   "date": "2026-10-24",
+   "campaign_id": "52526701576796",
+   "spend": 3.68,
+   "impressions": 165,
+   "link_clicks": 9,
+   "landing_page_views": 5,
+   "results": 1
+  },
+  {
+   "date": "2026-10-25",
+   "campaign_id": "52526701576796",
+   "spend": 12.65,
+   "impressions": 418,
+   "link_clicks": 31,
+   "landing_page_views": 28,
+   "results": 0
+  },
+  {
+   "date": "2026-10-26",
+   "campaign_id": "52526701576796",
+   "spend": 13.53,
+   "impressions": 341,
+   "link_clicks": 15,
+   "landing_page_views": 16,
+   "results": 0
+  },
+  {
+   "date": "2026-10-27",
+   "campaign_id": "52526701576796",
+   "spend": 11.37,
+   "impressions": 344,
+   "link_clicks": 7,
+   "landing_page_views": 7,
+   "results": 2
+  },
+  {
+   "date": "2026-10-28",
+   "campaign_id": "52526701576796",
+   "spend": 9.5,
+   "impressions": 342,
+   "link_clicks": 8,
+   "landing_page_views": 8,
+   "results": 1
+  },
+  {
+   "date": "2026-10-29",
+   "campaign_id": "52526701576796",
+   "spend": 9.32,
+   "impressions": 341,
+   "link_clicks": 7,
+   "landing_page_views": 6,
+   "results": 0
+  },
+  {
+   "date": "2026-10-30",
+   "campaign_id": "52526701576796",
+   "spend": 7.42,
+   "impressions": 297,
+   "link_clicks": 3,
+   "landing_page_views": 2,
+   "results": 0
+  },
+  {
+   "date": "2026-10-31",
+   "campaign_id": "52526701576796",
+   "spend": 6.1,
+   "impressions": 247,
+   "link_clicks": 3,
+   "landing_page_views": 2,
+   "results": 0
+  },
+  {
+   "date": "2026-11-01",
+   "campaign_id": "52526701576796",
+   "spend": 11.73,
+   "impressions": 453,
+   "link_clicks": 7,
+   "landing_page_views": 3,
+   "results": 0
+  },
+  {
+   "date": "2026-11-02",
+   "campaign_id": "52526701576796",
+   "spend": 12.83,
+   "impressions": 341,
+   "link_clicks": 6,
+   "landing_page_views": 5,
+   "results": 0
+  },
+  {
+   "date": "2026-11-03",
+   "campaign_id": "52526701576796",
+   "spend": 10.83,
+   "impressions": 308,
+   "link_clicks": 5,
+   "landing_page_views": 3,
+   "results": 0
+  },
+  {
+   "date": "2026-11-04",
+   "campaign_id": "52526701576796",
+   "spend": 11.06,
+   "impressions": 379,
+   "link_clicks": 9,
+   "landing_page_views": 7,
+   "results": 0
+  },
+  {
+   "date": "2026-11-05",
+   "campaign_id": "52526701576796",
+   "spend": 8.0,
+   "impressions": 257,
+   "link_clicks": 5,
+   "landing_page_views": 4,
+   "results": 0
+  },
+  {
+   "date": "2026-11-06",
+   "campaign_id": "52526701576796",
+   "spend": 10.95,
+   "impressions": 215,
+   "link_clicks": 5,
+   "landing_page_views": 5,
+   "results": 0
+  },
+  {
+   "date": "2026-11-07",
+   "campaign_id": "52526701576796",
+   "spend": 4.5,
+   "impressions": 201,
+   "link_clicks": 4,
+   "landing_page_views": 3,
+   "results": 0
+  },
+  {
+   "date": "2026-11-08",
+   "campaign_id": "52526701576796",
+   "spend": 11.72,
+   "impressions": 411,
+   "link_clicks": 5,
+   "landing_page_views": 2,
+   "results": 0
+  },
+  {
+   "date": "2026-11-09",
+   "campaign_id": "52526701576796",
+   "spend": 9.94,
+   "impressions": 316,
+   "link_clicks": 4,
+   "landing_page_views": 4,
+   "results": 1
+  },
+  {
+   "date": "2026-11-10",
+   "campaign_id": "52526701576796",
+   "spend": 10.6,
+   "impressions": 369,
+   "link_clicks": 11,
+   "landing_page_views": 11,
+   "results": 0
+  },
+  {
+   "date": "2026-11-11",
+   "campaign_id": "52526701576796",
+   "spend": 11.01,
+   "impressions": 431,
+   "link_clicks": 2,
+   "landing_page_views": 2,
+   "results": 0
+  },
+  {
+   "date": "2026-11-12",
+   "campaign_id": "52526701576796",
+   "spend": 9.91,
+   "impressions": 389,
+   "link_clicks": 6,
+   "landing_page_views": 3,
+   "results": 0
+  },
+  {
+   "date": "2026-10-14",
+   "campaign_id": "52523527114196",
+   "spend": 1.03,
+   "impressions": 41,
+   "link_clicks": 1,
+   "landing_page_views": 0,
+   "results": 0
+  },
+  {
+   "date": "2026-10-14",
+   "campaign_id": "52523569333996",
+   "spend": 0.78,
+   "impressions": 27,
+   "link_clicks": 0,
+   "landing_page_views": 0,
+   "results": 0
+  },
+  {
+   "date": "2026-11-13",
+   "campaign_id": "52526701576796",
+   "spend": 1.65,
+   "impressions": 45,
+   "link_clicks": 2,
+   "landing_page_views": 1,
+   "results": 0
+  },
+  {
+   "date": "2026-11-13",
+   "campaign_id": "52526698542596",
+   "spend": 2.32,
+   "impressions": 36,
+   "link_clicks": 0,
+   "landing_page_views": 0,
+   "results": 0
+  }
+ ],
+ "periods": [],
+ "campaigns": [
+  {
+   "id": "52526698542596",
+   "name": "Zoca | Gilluxe | Botox | Website | Oct 2026",
+   "status": "ACTIVE",
+   "result_type": "Website leads",
+   "start": "2026-10-14",
+   "stop": null
+  },
+  {
+   "id": "52526701576796",
+   "name": "Zoca | Gilluxe | Filler | Website | Oct 2026",
+   "status": "ACTIVE",
+   "result_type": "Website leads",
+   "start": "2026-10-14",
+   "stop": null
+  },
+  {
+   "id": "52523527114196",
+   "name": "Zoca | Gilluxe | Botox | Instant Form | Oct 2026",
+   "status": "PAUSED",
+   "result_type": "Instant-form leads",
+   "start": "2026-10-14",
+   "stop": "2026-10-14"
+  },
+  {
+   "id": "52523569333996",
+   "name": "Zoca | Gilluxe | Filler | Instant Form | Oct 2026",
+   "status": "PAUSED",
+   "result_type": "Instant-form leads",
+   "start": "2026-10-14",
+   "stop": "2026-10-14"
+  }
+ ],
+ "account_totals": {
+  "2026-10-14_2026-11-12": {
+   "reach": 6076,
+   "frequency": 3.42
+  },
+  "2026-11-06_2026-11-12": {
+   "reach": 1945,
+   "frequency": 2.21
+  }
+ },
+ "note": "13 Nov is a partial day (Meta account time)."
+}

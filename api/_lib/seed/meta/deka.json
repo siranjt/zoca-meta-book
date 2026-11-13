@@ -1,0 +1,135 @@
+{
+ "source": "Ads Manager, read by hand",
+ "pulled_at": "2026-11-13T16:15:00Z",
+ "daily": [],
+ "campaigns": [
+  {
+   "id": "tox-click",
+   "name": "Tox | Offer-page leads | Click only",
+   "status": "CAMPAIGN_OFF",
+   "result_type": "Botox offer leads",
+   "start": "2026-09-29",
+   "stop": null
+  },
+  {
+   "id": "lash-click",
+   "name": "Lash | Offer-page leads | Click only",
+   "status": "ACTIVE",
+   "result_type": "Lash offer leads",
+   "start": "2026-09-29",
+   "stop": null
+  },
+  {
+   "id": "lash-orig",
+   "name": "Lash | Women 25-60 | 15mi excl McMurray",
+   "status": "OFF",
+   "result_type": "Website leads",
+   "start": "2026-09-13",
+   "stop": "2026-09-29"
+  },
+  {
+   "id": "tox-orig",
+   "name": "Tox | Women 25-60 | 15mi excl McMurray",
+   "status": "OFF",
+   "result_type": "Website leads",
+   "start": "2026-09-13",
+   "stop": "2026-09-29"
+  }
+ ],
+ "periods": [
+  {
+   "start": "2026-09-13",
+   "end": "2026-11-12",
+   "preset": "all",
+   "rows": [
+    {
+     "campaign_id": "tox-click",
+     "spend": 386.03,
+     "results": 17,
+     "impressions": 15272,
+     "reach": 4492,
+     "link_clicks": null,
+     "landing_page_views": null
+    },
+    {
+     "campaign_id": "lash-click",
+     "spend": 382.44,
+     "results": 14,
+     "impressions": 23344,
+     "reach": 6627,
+     "link_clicks": null,
+     "landing_page_views": null
+    },
+    {
+     "campaign_id": "lash-orig",
+     "spend": 257.01,
+     "results": 26,
+     "impressions": 18027,
+     "reach": 5278,
+     "link_clicks": null,
+     "landing_page_views": null
+    },
+    {
+     "campaign_id": "tox-orig",
+     "spend": 262.2,
+     "results": 3,
+     "impressions": 14067,
+     "reach": 3705,
+     "link_clicks": null,
+     "landing_page_views": null
+    }
+   ]
+  },
+  {
+   "start": "2026-10-14",
+   "end": "2026-11-11",
+   "preset": "30d",
+   "rows": [
+    {
+     "campaign_id": "tox-click",
+     "spend": 146.93,
+     "results": 9,
+     "impressions": 5052,
+     "reach": 2023,
+     "link_clicks": null,
+     "landing_page_views": null
+    },
+    {
+     "campaign_id": "lash-click",
+     "spend": 136.97,
+     "results": 3,
+     "impressions": 8373,
+     "reach": 3128,
+     "link_clicks": null,
+     "landing_page_views": null
+    }
+   ]
+  },
+  {
+   "start": "2026-11-05",
+   "end": "2026-11-11",
+   "preset": "7d",
+   "rows": [
+    {
+     "campaign_id": "tox-click",
+     "spend": 114.9,
+     "results": 7,
+     "impressions": 3768,
+     "reach": 1657,
+     "link_clicks": null,
+     "landing_page_views": null
+    },
+    {
+     "campaign_id": "lash-click",
+     "spend": 103.21,
+     "results": 2,
+     "impressions": 6358,
+     "reach": 2614,
+     "link_clicks": null,
+     "landing_page_views": null
+    }
+   ]
+  }
+ ],
+ "status_read_at": "2026-11-13T16:15:00Z"
+}
