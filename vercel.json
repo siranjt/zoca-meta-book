@@ -1,7 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/*.py": { "maxDuration": 60, "includeFiles": "api/_lib/**" },
+    "api/book.py": { "maxDuration": 60, "includeFiles": "api/_lib/**" },
+    "api/client.py": { "maxDuration": 60, "includeFiles": "api/_lib/**" },
+    "api/health.py": { "maxDuration": 60, "includeFiles": "api/_lib/**" },
     "api/refresh.py": { "maxDuration": 300, "includeFiles": "api/_lib/**" },
     "api/cron.py": { "maxDuration": 300, "includeFiles": "api/_lib/**" }
   },
