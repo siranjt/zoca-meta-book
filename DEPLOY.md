@@ -35,7 +35,7 @@ or password with a client.
 |---|---|---|
 | Leads, Raft status and reasons, bookings | Zoca analytics warehouse (Metabase, database 2) | `METABASE_API_KEY`, read-only SELECT queries in `api/_lib/leads.py` |
 | Meta spend, impressions, clicks, Meta leads, campaign on/off | Meta Marketing API | `META_ACCESS_TOKEN` (system-user token, `ads_read`). **Until it is added, the app shows a snapshot taken on 13 Nov 2026** (`api/_lib/seed/meta/`) |
-| Storage of the pulled data | Upstash Redis (Vercel Marketplace) | `KV_REST_API_URL` and `KV_REST_API_TOKEN`, added automatically by the integration |
+| Storage of the pulled data | Neon Postgres (Vercel Marketplace), table `metabook_kv` (created automatically) | `DATABASE_URL`, added automatically by the integration; read over Neon's HTTPS SQL endpoint, no driver |
 
 **Refresh:** automatically every day at **17:00 IST (11:30 UTC)** via Vercel Cron, plus a **Refresh data** button
 on the page. A full refresh takes about 15 seconds.
@@ -81,7 +81,7 @@ zoca-meta-book/
         ├── leads.py       ← warehouse SQL (read-only)
         ├── meta.py        ← Meta Graph API fetch (read-only)
         ├── mb.py          ← Metabase client
-        ├── store.py       ← Upstash Redis (local files when testing)
+        ├── store.py       ← Neon Postgres (local files when testing)
         ├── web.py
         └── seed/meta/*.json ← Meta snapshot of 13 Nov 2026, used until META_ACCESS_TOKEN is set
 ```
@@ -112,13 +112,12 @@ Check on GitHub that the repo shows **Private** and that there is **no `.data/` 
    Leave Output Directory at its default (Vercel serves `public/`).
 3. Do not deploy yet. If Vercel deploys automatically, that's fine: it will show the setup message until 4.4 is done.
 
-### 4.3 Add storage (Upstash Redis)
+### 4.3 Add storage (Neon Postgres)
 
-1. Vercel project → **Storage** tab (or the Marketplace) → **Upstash → Redis** → create a database.
-   The free tier is enough. Pick a region near the Vercel functions (for example `iad1` / US East).
-2. **Connect it to this project** for Production and Preview.
-3. Check Settings → Environment Variables now has **`KV_REST_API_URL`** and **`KV_REST_API_TOKEN`**.
-   (`UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` also work; the code accepts either pair.)
+1. Vercel project → **Storage** tab → **Neon → Postgres** → create a database (free tier is enough, region US East).
+2. **Connect it to this project** for Production (and Preview if used).
+3. Check Settings → Environment Variables now has **`DATABASE_URL`** (`POSTGRES_URL` also works).
+   The app creates its one table, `metabook_kv` (key, value JSON text, updated_at), on first use.
 
 ### 4.4 Add the environment variables
 
@@ -161,7 +160,7 @@ Settings → Domains → add for example `metabook.zoca.ai` (needs a DNS CNAME o
       (If no prompt appears, the middleware is not running. See section 8, "No password prompt".)
 - [ ] **Cron is protected:** `curl -s -o /dev/null -w "%{http_code}" https://<domain>/api/cron` returns **401**.
 - [ ] **Settings:** after logging in, open `https://<domain>/api/health`. Expect `METABASE_API_KEY: true`,
-      `CRON_SECRET: true`, `DASHBOARD_PASSWORD: true`, `redis: true`, `"storage": "redis"`.
+      `CRON_SECRET: true`, `DASHBOARD_PASSWORD: true`, `neon: true`, `"storage": "neon"`.
       (`META_ACCESS_TOKEN: false` is fine until section 6.)
 - [ ] **Cron is scheduled:** Project → Settings → Cron Jobs lists `/api/cron` at `30 11 * * *`.
 - [ ] **Numbers match the 13 Nov baseline.** Open the site, keep **Since start** selected:
@@ -262,7 +261,7 @@ If a client's Meta leads are off, look up the real action types with a Graph API
 |---|---|---|
 | Page says "Setup needed: DASHBOARD_PASSWORD is not set" | Env var missing | Add `DASHBOARD_PASSWORD`, redeploy |
 | No password prompt (site opens directly) | Middleware not running | Check Vercel → Deployment → Functions/Middleware lists `middleware`. If Vercel doesn't run root `middleware.js` for this project, use **Settings → Deployment Protection → Vercel Authentication** (Zoca team members only) or Password Protection, and tell Nikita which one you used |
-| `/api/health` → `"storage": "local files"` | Redis not connected | Redo 4.3 and make sure the KV variables exist for Production, then redeploy. **Data won't persist without it** |
+| `/api/health` → `"storage": "local files"` | Neon not connected | Redo 4.3 and make sure `DATABASE_URL` exists for Production, then redeploy. **Data won't persist without it** |
 | `errors` has `…:leads: METABASE_API_KEY is not set` | Env var missing | 4.4, redeploy |
 | `…:leads: Metabase HTTP 401/403` | Key wrong or revoked | 🔑 new key from Nikita |
 | `…:meta: Meta API 400 … (#100)` or `(#200)` | System user lacks that ad account | Section 6 step 2 for that account |
@@ -304,7 +303,7 @@ Send Nikita (nikita.s@zoca.com):
 
 > Zoca Meta Book is live at **https://<domain>** (password set in Vercel; ask me if you need it).
 > Repo: <zoca-org>/zoca-meta-book (private). Daily refresh at 17:00 IST; first load done at <time>.
-> Checks: password ✅, cron protected ✅, storage = redis ✅, baseline numbers ✅ / ❌ (list any differences).
+> Checks: password ✅, cron protected ✅, storage = neon ✅, baseline numbers ✅ / ❌ (list any differences).
 > Meta token: added ✅ / not yet ❌. If added: Meta leads vs Ads Manager per client: <results>.
 > Anything I changed from the package: <none / list>.
 
@@ -313,6 +312,6 @@ Send Nikita (nikita.s@zoca.com):
 ### Why Vercel (and the alternative)
 
 This package targets Vercel because that's Zoca's company setup. The original app is one Python server, so on
-Vercel it was split into serverless functions with Redis storage and Vercel Cron. If Vercel ever gets in the way
+Vercel it was split into serverless functions with Neon Postgres storage and Vercel Cron. If Vercel ever gets in the way
 (function limits, middleware), the same code also runs as a single always-on container on **Google Cloud Run**
 (the way Nikita's Midnight Console is hosted) with Google sign-in for zoca.com accounts. Ask Nikita before switching.

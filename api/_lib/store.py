@@ -1,49 +1,56 @@
-"""Key-value storage. On Vercel: Upstash Redis over REST (env KV_REST_API_URL + KV_REST_API_TOKEN, or the
-UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN pair). Locally: JSON files in ./.data/."""
-import json, os, urllib.request, urllib.error
+"""Key-value storage. On Vercel: Neon Postgres over its HTTPS SQL endpoint (env DATABASE_URL, or POSTGRES_URL, as added
+by the Vercel Neon integration), one row per key in table metabook_kv. Standard library only. Locally: JSON files in ./.data/."""
+import json, os, urllib.parse, urllib.request, urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LOCAL = os.path.join(ROOT, ".data")
-PREFIX = "metabook:"
+TABLE = "metabook_kv"
+_ready = False
 
 
-def _redis():
-    url = os.environ.get("KV_REST_API_URL") or os.environ.get("UPSTASH_REDIS_REST_URL")
-    tok = os.environ.get("KV_REST_API_TOKEN") or os.environ.get("UPSTASH_REDIS_REST_TOKEN")
-    return (url.rstrip("/"), tok) if url and tok else (None, None)
+def _url():
+    return (os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL") or "").strip() or None
 
 
-def _cmd(*args):
-    url, tok = _redis()
-    req = urllib.request.Request(url, data=json.dumps(list(args)).encode(),
-                                 headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json"})
+def _sql(query, params=()):
+    url = _url()
+    host = urllib.parse.urlparse(url).hostname
+    req = urllib.request.Request(f"https://{host}/sql", data=json.dumps({"query": query, "params": list(params)}).encode(),
+                                 headers={"Neon-Connection-String": url, "Content-Type": "application/json"})
     try:
         r = json.load(urllib.request.urlopen(req, timeout=30))
     except urllib.error.HTTPError as e:
-        raise RuntimeError(f"Redis HTTP {e.code}: {e.read()[:200]!r}")
-    if "error" in r:
-        raise RuntimeError("Redis: " + str(r["error"]))
-    return r.get("result")
+        raise RuntimeError(f"Neon HTTP {e.code}: {e.read()[:200]!r}")
+    return r.get("rows") or []
+
+
+def _table():
+    global _ready
+    if not _ready:
+        _sql(f"create table if not exists {TABLE} (key text primary key, value text not null, "
+             f"updated_at timestamptz not null default now())")
+        _ready = True
 
 
 def get(key, default=None):
-    url, _ = _redis()
-    if url:
-        raw = _cmd("GET", PREFIX + key)
-        return json.loads(raw) if raw else default
+    if _url():
+        _table()
+        rows = _sql(f"select value from {TABLE} where key = $1", [key])
+        return json.loads(rows[0]["value"]) if rows else default
     p = os.path.join(LOCAL, key.replace("/", "_") + ".json")
     return json.load(open(p)) if os.path.exists(p) else default
 
 
 def put(key, obj):
     raw = json.dumps(obj, default=str)
-    url, _ = _redis()
-    if url:
-        _cmd("SET", PREFIX + key, raw)
+    if _url():
+        _table()
+        _sql(f"insert into {TABLE} (key, value, updated_at) values ($1, $2, now()) "
+             f"on conflict (key) do update set value = excluded.value, updated_at = now()", [key, raw])
         return
     os.makedirs(LOCAL, exist_ok=True)
     open(os.path.join(LOCAL, key.replace("/", "_") + ".json"), "w").write(raw)
 
 
 def backend():
-    return "redis" if _redis()[0] else "local files"
+    return "neon" if _url() else "local files"

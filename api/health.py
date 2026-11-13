@@ -9,5 +9,5 @@ class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         env = {k: bool(os.environ.get(k)) for k in
                ("METABASE_API_KEY", "META_ACCESS_TOKEN", "CRON_SECRET", "DASHBOARD_PASSWORD")}
-        env["redis"] = store.backend() == "redis"
+        env["neon"] = store.backend() == "neon"
         web.send(self, {"settings_present": env, "storage": store.backend(), "status": core.status()})
