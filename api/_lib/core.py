@@ -215,8 +215,12 @@ def client_view(c, preset, a, b, with_leads=False):
              for i, (k, lab) in enumerate(leads_mod.STEPS)]
     unconfirmed = len({x.get("client_id") or x["lead_id"] for x in rows if x["attribution"] == "fbclid_only"})
     has_spend_ever = bool(m.get("daily") or m.get("periods"))
-    state = ("Not started" if not has_spend_ever else
-             "Running" if any((cm.get("status") == "ACTIVE") for cm in camps.values()) and spend > 0 else "Paused")
+    # Running = actually delivering: spend in the last 2 days (Meta daily rows). An ACTIVE campaign whose ad sets ran out
+    # of budget or passed their end date still reads ACTIVE in Meta, so status alone is not enough (Deka, 18 Nov - 1 Dec 2026).
+    import datetime as _dt
+    _recent = (_dt.date.today() - _dt.timedelta(days=2)).isoformat()
+    delivering = any(r.get("date", "") >= _recent and float(r.get("spend") or 0) > 0 for r in (m.get("daily") or []))
+    state = ("Not started" if not has_spend_ever else "Running" if delivering else "Paused")
     out = dict(key=c["key"], name=c["name"], city=c.get("city"), ad_account_id=c["ad_account_id"], state=state,
                meta_source=m.get("source"), meta_pulled_at=m.get("pulled_at"), leads_pulled_at=L.get("pulled_at"),
                meta_note=c.get("meta_note"), coverage=coverage, payment_method=m.get("payment_method", True),

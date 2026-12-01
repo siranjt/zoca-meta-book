@@ -12,18 +12,25 @@ def fetch(client):
     ents = _sql_list(client["entities"])
     tags = _sql_list(client.get("tags", []))
     cids = _sql_list(client.get("campaign_ids", []))
+    social_rule = "true" if client.get("count_social_referrals") else "false"
     sql = f"""
 with e as (
   select b.id, b.client_id, b.entity_id, b.created_at, b.status enquiry_status, b.booking_id, b.service,
          b.utm_source, b.utm_medium, b.utm_campaign, b.conversation_summary,
-         (coalesce(b.referrer,'') ilike '%fbclid%' or coalesce(b.attributes::text,'') ilike '%fbclid%') has_fbclid
+         (coalesce(b.referrer,'') ilike '%fbclid%' or coalesce(b.attributes::text,'') ilike '%fbclid%') has_fbclid,
+         (coalesce(b.referrer,'') ~* '(facebook|instagram)\.com') social_ref,
+         -- utm tags that were only saved inside the page link (mid-Sep 2026 rows have utm_campaign NULL)
+         substring(coalesce(b.attributes->'query'->>'page_url', b.referrer, '') from 'utm_campaign=([^&#]+)') page_utm
   from website.booking_enquiries b
   where b.entity_id in ({ents}) and b.created_at >= '{client["since"]}'
     and coalesce(b.is_test_lead,false) = false and b.status is distinct from 'DUPLICATE'
 ),
 tagged as (
   select e.*,
-    case when e.utm_campaign ilike any (array[{tags}]) or e.utm_campaign in ({cids}) then 'zoca'
+    case when e.utm_campaign ilike any (array[{tags}]) or e.utm_campaign in ({cids})
+              or e.page_utm ilike any (array[{tags}]) or e.page_utm in ({cids}) then 'zoca'
+         -- Nikita's rule (1 Dec 2026): client-page leads arriving from Facebook/Instagram with no other source count as ours
+         when {social_rule} and e.utm_campaign is null and (e.has_fbclid or e.social_ref) then 'zoca'
          when e.has_fbclid and e.utm_campaign is null then 'fbclid_only' end attribution
   from e
 )
@@ -31,7 +38,8 @@ select t.id lead_id, t.client_id::text client_id, t.entity_id::text entity_id, t
   t.utm_source, t.utm_campaign, t.service, t.enquiry_status, t.conversation_summary,
   nullif(trim(coalesce(c.display_name, concat_ws(' ', c.first_name, c.last_name))),'') lead_name,
   s.state raft_state, s.metadata->>'reason' raft_reason, s.updated_at raft_updated,
-  fb.first_booking frontdesk_booked_at, fb.awaiting_payment, mbk.first_booking mindbody_booked_at, hist.path state_path
+  fb.first_booking frontdesk_booked_at, fb.awaiting_payment, mbk.first_booking mindbody_booked_at, hist.path state_path,
+  xb.first_booking other_record_booked_at
 from tagged t
 left join clients.clients c on c.id = t.client_id
 left join lateral (select cs.state::text state, cs.metadata, cs.updated_at from chatbot.conversation_states cs
@@ -45,15 +53,23 @@ left join lateral (select array_agg(l.state::text order by l.created_at) path fr
 left join lateral (select min(m.created_at) first_booking from mindbody.bookings m
                    where m.client_id = t.client_id and m.status ilike 'booked%%'
                      and m.created_at >= t.created_at - interval '1 hour') mbk on true
+-- same person filed under another of the client's studio records (new client_id per entity): match on full name
+left join lateral (select min(b2.created_at) first_booking from website.booking_enquiries b2
+                   join clients.clients c2 on c2.id = b2.client_id
+                   where b2.entity_id in ({ents}) and b2.client_id <> t.client_id and b2.status = 'BOOKED'
+                     and b2.created_at >= t.created_at - interval '1 hour'
+                     and lower(trim(concat_ws(' ', c2.first_name, c2.last_name))) = lower(trim(concat_ws(' ', c.first_name, c.last_name)))
+                     and trim(coalesce(c.last_name,'')) <> '') xb on true
 where t.attribution is not null
 order by t.created_at desc
 """
     rows = mb.query(sql.replace("%%", "%"))
     for r in rows:
-        booked_at = min([x for x in (r["frontdesk_booked_at"], r["mindbody_booked_at"]) if x], default=None)
+        booked_at = min([x for x in (r["frontdesk_booked_at"], r["mindbody_booked_at"], r.get("other_record_booked_at")) if x], default=None)
         r["booked"] = bool(booked_at) or r["enquiry_status"] == "BOOKED" or r["raft_state"] in ("APPOINTMENT_BOOKED", "BOOKED", "BOOKING_DONE")
         r["booked_at"] = booked_at
         r["booking_source"] = ("FrontDesk" if r["frontdesk_booked_at"] else "Mindbody" if r["mindbody_booked_at"]
+                               else "Booked (other studio record)" if r.get("other_record_booked_at")
                                else "Marked booked" if r["booked"] else None)
         r["state_path"] = [s for s in (r.get("state_path") or []) if s]
     return rows
