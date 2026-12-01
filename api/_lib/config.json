@@ -37,6 +37,10 @@
    ],
    "since": "2026-09-13",
    "count_social_referrals": true,
+   "services": [
+    {"name": "Lash", "campaign_ids": ["120256038924600309"], "match": ["lash-leads", "/lash-offer"], "default": true},
+    {"name": "Tox", "campaign_ids": ["120256038711710309"], "match": ["tox-leads", "/botox-offers", "specials-tox"]}
+   ],
    "tags": [
     "deka-lash-leads%",
     "deka-tox-leads%"

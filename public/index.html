@@ -303,6 +303,14 @@ function renderClient() {
     ${kpi('Cost per booking', usd(d.cost_per_booking), 'Spend ÷ booked')}
   </section>
   ${notes.length ? `<div class="note">${notes.map(esc).join('<br>')}</div>` : ''}
+  ${(d.services || []).length ? `<section class="panel"><div class="ph"><h2>By service</h2><p>Spend and Meta numbers by campaign; leads by the ad or page they came from</p></div>
+    <div class="tw"><table><thead><tr><th></th>${d.services.map((v) => `<th class="r">${esc(v.name)}</th>`).join('')}</tr></thead><tbody>
+    ${[['Spend', (v) => usd(v.spend)], ['Link clicks', (v) => num(v.link_clicks)], ['Page visits', (v) => num(v.landing_page_views)], ['Meta leads', (v) => num(v.meta_leads)]]
+      .concat(d.services[0].journey.map((st, i) => [i === 0 ? 'Real leads' : st.label, (v) => num(v.journey[i].reached)]))
+      .concat([['Cost per real lead', (v) => usd(v.cost_per_real_lead)], ['Cost per booking', (v) => usd(v.cost_per_booking)], ['Lead to booking', (v) => v.lead_to_booking == null ? '—' : v.lead_to_booking + '%']])
+      .map(([lab, f]) => `<tr><td>${esc(lab)}</td>${d.services.map((v) => `<td class="r">${f(v)}</td>`).join('')}</tr>`).join('')}
+    <tr><td>Booked</td>${d.services.map((v) => `<td class="r">${v.booked_names.length ? esc(v.booked_names.join(', ')) : '—'}</td>`).join('')}</tr>
+    </tbody></table></div></section>` : ''}
   ${d.real_leads ? `<section class="two">
     <div class="panel"><div class="ph"><h2>Where bookings stopped</h2><p>Click a step to see who stopped there</p></div>
       <div class="journey">${d.journey.map((s, i) => `<button type="button" class="step ${S.filter?.type === 'step' && S.filter.value === i ? 'on' : ''}" data-step="${i}">

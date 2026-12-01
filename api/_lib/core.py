@@ -162,6 +162,38 @@ def is_lead_type(rt):
     return bool(rt) and "lead" in rt.lower()
 
 
+def service_of(c, x):
+    """Which service line (config 'services') a lead belongs to: utm_campaign / page URL path markers, else the default line.
+    Never match on the bare word 'lash' in a URL: every Deka URL is dekalash.com."""
+    lines = c.get("services") or []
+    hay = ((x.get("utm_campaign") or "") + " " + (x.get("page_url") or "")).lower()
+    for ln in lines:
+        if any(m in hay for m in ln.get("match", [])):
+            return ln["name"]
+    return next((ln["name"] for ln in lines if ln.get("default")), None)
+
+
+def services_view(c, agg, camps, plist):
+    out = []
+    for ln in c.get("services") or []:
+        ids = set(ln.get("campaign_ids", []))
+        rs = [r for cid, r in agg.items() if cid in ids]
+        spend = round(sum(r.get("spend") or 0 for r in rs), 2)
+        meta_leads = sum((r.get("results") or 0) for cid, r in agg.items()
+                         if cid in ids and is_lead_type((camps.get(cid) or {}).get("result_type")))
+        g = [p for p in plist if p.get("line") == ln["name"]]
+        booked = [p for p in g if p["booked"]]
+        out.append(dict(name=ln["name"], spend=spend, link_clicks=sum(r.get("link_clicks") or 0 for r in rs),
+                        landing_page_views=sum(r.get("landing_page_views") or 0 for r in rs), meta_leads=meta_leads,
+                        real_leads=len(g), booked=len(booked), booked_names=[p["name"] for p in booked],
+                        cost_per_real_lead=round(spend / len(g), 2) if g and spend else None,
+                        cost_per_booking=round(spend / len(booked), 2) if booked and spend else None,
+                        lead_to_booking=round(100 * len(booked) / len(g), 1) if g else None,
+                        journey=[dict(key=k, label=lab, reached=sum(1 for p in g if p["step"] >= i))
+                                 for i, (k, lab) in enumerate(leads_mod.STEPS)]))
+    return out
+
+
 def client_view(c, preset, a, b, with_leads=False):
     m = load_meta(c["key"])
     agg, camps, coverage = meta_in_range(m, preset, a, b)
@@ -205,7 +237,7 @@ def client_view(c, preset, a, b, with_leads=False):
                           service=p.get("service"), status=label, group=group, reason=reason_of(p),
                           summary=summary_text(p.get("conversation_summary")), booked=bool(p.get("booked")),
                           booked_at=str(p.get("booked_at") or "")[:10] or None, booking_source=p.get("booking_source"),
-                          enquiries=p["enquiries"], entity_id=p.get("entity_id")))
+                          enquiries=p["enquiries"], entity_id=p.get("entity_id"), line=service_of(c, p)))
     plist.sort(key=lambda p: p["date"], reverse=True)
     booked = sum(1 for p in plist if p["booked"])
     real = len(plist)
@@ -231,7 +263,7 @@ def client_view(c, preset, a, b, with_leads=False):
                why_not_booked=[dict(status=s, count=n) for s, n in why], journey=steps, campaigns=campaigns,
                open_leads=sum(1 for p in plist if p["group"] == "open" and not p["booked"]),
                biggest_leak=max(steps[:-1], key=lambda s: s["stopped_here"]) if real else None,
-               first_day=c.get("since"))
+               first_day=c.get("since"), services=services_view(c, agg, camps, plist))
     if with_leads:
         out["leads"] = plist
     return out

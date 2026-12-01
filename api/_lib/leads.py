@@ -20,7 +20,8 @@ with e as (
          (coalesce(b.referrer,'') ilike '%fbclid%' or coalesce(b.attributes::text,'') ilike '%fbclid%') has_fbclid,
          (coalesce(b.referrer,'') ~* '(facebook|instagram)\.com') social_ref,
          -- utm tags that were only saved inside the page link (mid-Sep 2026 rows have utm_campaign NULL)
-         substring(coalesce(b.attributes->'query'->>'page_url', b.referrer, '') from 'utm_campaign=([^&#]+)') page_utm
+         substring(coalesce(b.attributes->'query'->>'page_url', b.referrer, '') from 'utm_campaign=([^&#]+)') page_utm,
+         coalesce(b.attributes->'query'->>'page_url', b.referrer) page_url
   from website.booking_enquiries b
   where b.entity_id in ({ents}) and b.created_at >= '{client["since"]}'
     and coalesce(b.is_test_lead,false) = false and b.status is distinct from 'DUPLICATE'
@@ -34,7 +35,7 @@ tagged as (
          when e.has_fbclid and e.utm_campaign is null then 'fbclid_only' end attribution
   from e
 )
-select t.id lead_id, t.client_id::text client_id, t.entity_id::text entity_id, t.created_at, t.attribution,
+select t.id lead_id, t.client_id::text client_id, t.entity_id::text entity_id, t.created_at, t.attribution, t.page_url,
   t.utm_source, t.utm_campaign, t.service, t.enquiry_status, t.conversation_summary,
   nullif(trim(coalesce(c.display_name, concat_ws(' ', c.first_name, c.last_name))),'') lead_name,
   s.state raft_state, s.metadata->>'reason' raft_reason, s.updated_at raft_updated,
