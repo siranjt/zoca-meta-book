@@ -48,7 +48,8 @@
    "meta_note": "Zoca Lash + Tox campaigns only (the account also holds other studios' campaigns).",
    "lead_action_types": [
     "offsite_conversion.custom.1067663492977313",
-    "offsite_conversion.custom.1107646875066396"
+    "offsite_conversion.custom.1107646875066396",
+    "offsite_conversion.fb_pixel_schedule"
    ],
    "only_listed_campaigns": true,
    "result_label": "Offer-page leads"
