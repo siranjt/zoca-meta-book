@@ -37,6 +37,7 @@
    ],
    "since": "2026-09-13",
    "count_social_referrals": true,
+   "social_referral_entities": ["7f687392-bb5d-488b-afbf-dda820708017"],
    "services": [
     {"name": "Lash", "campaign_ids": ["120256038924600309"], "match": ["lash-leads", "/lash-offer"], "default": true},
     {"name": "Tox", "campaign_ids": ["120256038711710309"], "match": ["tox-leads", "/botox-offers", "specials-tox"]}

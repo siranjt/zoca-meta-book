@@ -12,7 +12,9 @@ def fetch(client):
     ents = _sql_list(client["entities"])
     tags = _sql_list(client.get("tags", []))
     cids = _sql_list(client.get("campaign_ids", []))
-    social_rule = "true" if client.get("count_social_referrals") else "false"
+    # Nikita's FB/IG rule covers only the client's own studio record(s), never a sister studio's (Deka: Washington, not Wexford)
+    soc = client.get("social_referral_entities") or client["entities"]
+    social_rule = f"e.entity_id::text in ({_sql_list(soc)})" if client.get("count_social_referrals") else "false"
     sql = f"""
 with e as (
   select b.id, b.client_id, b.entity_id, b.created_at, b.status enquiry_status, b.booking_id, b.service,
